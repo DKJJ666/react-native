@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Image, Alert } from "react-native";
+import { View, Text, StyleSheet, Image, Alert, FlatList } from "react-native";
 import { useRouter } from "expo-router";
 import { colors } from "../../constants/color.js";
 import { Ionicons } from "@expo/vector-icons";
@@ -6,6 +6,16 @@ import Button from "../../components/button.js";
 
 export default function PerfilScreen() {
   const router = useRouter();
+
+  const opcoes = [
+    { id: "1", titulo: "Perfil", icone: "person-outline" },
+    { id: "2", titulo: "Favoritos", icone: "heart-outline" },
+    { id: "3", titulo: "Método de pagamento", icone: "wallet-outline" },
+    { id: "4", titulo: "Política de privacidade", icone: "lock-closed-outline" },
+    { id: "5", titulo: "Configurações", icone: "settings-outline" },
+    { id: "6", titulo: "Ajuda", icone: "help-outline" },
+  ];
+
   function handleLogout() {
     Alert.alert("Sair", "Você tem certeza que deseja sair?", [
       {
@@ -14,12 +24,11 @@ export default function PerfilScreen() {
       },
       {
         text: "Sair",
-        onPress: () => {
-          router.replace("/welcome");
-        },
+        onPress: () => router.replace("/welcome"),
       },
     ]);
   }
+
   return (
     <View style={styles.screen}>
       <Text style={styles.title}>Meu Perfil</Text>
@@ -34,7 +43,11 @@ export default function PerfilScreen() {
           />
 
           <View style={styles.editIcon}>
-            <Ionicons name="pencil-outline" size={16} color={colors.white} />
+            <Ionicons
+              name="pencil-outline"
+              size={16}
+              color={colors.white}
+            />
           </View>
         </View>
 
@@ -42,77 +55,41 @@ export default function PerfilScreen() {
         <Text style={styles.email}>johndoe@example.com</Text>
       </View>
 
-      <View style={styles.menu}>
-        <View style={styles.option}>
-          <View style={styles.iconContainer}>
-            <Ionicons name="person-outline" size={26} color={colors.primary} />
-          </View>
+      <FlatList
+        data={opcoes}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.option}>
+            <View style={styles.iconContainer}>
+              <Ionicons
+                name={item.icone}
+                size={26}
+                color={colors.primary}
+              />
+            </View>
 
-          <Text style={styles.optionText}>Perfil</Text>
+            <Text style={styles.optionText}>{item.titulo}</Text>
 
-          <Ionicons name="chevron-forward" size={20} color={colors.secondary} />
-        </View>
-
-        <View style={styles.option}>
-          <View style={styles.iconContainer}>
-            <Ionicons name="heart-outline" size={26} color={colors.primary} />
-          </View>
-
-          <Text style={styles.optionText}>Favoritos</Text>
-
-          <Ionicons name="chevron-forward" size={20} color={colors.secondary} />
-        </View>
-
-        <View style={styles.option}>
-          <View style={styles.iconContainer}>
-            <Ionicons name="wallet-outline" size={26} color={colors.primary} />
-          </View>
-
-          <Text style={styles.optionText}>Método de pagamento</Text>
-
-          <Ionicons name="chevron-forward" size={20} color={colors.secondary} />
-        </View>
-
-        <View style={styles.option}>
-          <View style={styles.iconContainer}>
             <Ionicons
-              name="lock-closed-outline"
-              size={26}
-              color={colors.primary}
+              name="chevron-forward"
+              size={20}
+              color={colors.secondary}
             />
           </View>
+        )}
+        ItemSeparatorComponent={() => (
+          <View style={{ height: 12 }} />
+        )}
+        contentContainerStyle={{ paddingBottom: 24 }}
+        showsVerticalScrollIndicator={false}
+      />
 
-          <Text style={styles.optionText}>Política de privacidade</Text>
-
-          <Ionicons name="chevron-forward" size={20} color={colors.secondary} />
-        </View>
-
-        <View style={styles.option}>
-          <View style={styles.iconContainer}>
-            <Ionicons
-              name="settings-outline"
-              size={26}
-              color={colors.primary}
-            />
-          </View>
-
-          <Text style={styles.optionText}>Configurações</Text>
-
-          <Ionicons name="chevron-forward" size={20} color={colors.secondary} />
-        </View>
-
-        <View style={styles.option}>
-          <View style={styles.iconContainer}>
-            <Ionicons name="help-outline" size={26} color={colors.primary} />
-          </View>
-
-          <Text style={styles.optionText}>Ajuda</Text>
-
-          <Ionicons name="chevron-forward" size={20} color={colors.secondary} />
-        </View>
-        <View style={styles.logout}>
-          <Button title="Sair" onPress={handleLogout} fullWidth />
-        </View>
+      <View style={styles.logout}>
+        <Button
+          title="Sair"
+          onPress={handleLogout}
+          fullWidth
+        />
       </View>
     </View>
   );
@@ -122,15 +99,14 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingHorizontal: 24,
+    padding: 20,
     paddingTop: 56,
-    paddingBottom: 20,
   },
 
   title: {
-    fontSize: 24,
-    fontWeight: "700",
     color: colors.primary,
+    fontSize: 24,
+    fontWeight: "bold",
     textAlign: "center",
     marginBottom: 12,
   },
@@ -168,18 +144,18 @@ const styles = StyleSheet.create({
   name: {
     color: colors.text,
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "bold",
   },
 
-  menu: {
-    width: "100%",
-    gap: 12,
+  email: {
+    color: colors.textSecondary,
+    fontSize: 14,
   },
 
   option: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 20,
+    gap: 16,
     minHeight: 44,
   },
 
@@ -194,13 +170,13 @@ const styles = StyleSheet.create({
 
   optionText: {
     flex: 1,
+    color: colors.text,
     fontSize: 17,
     fontWeight: "500",
-    color: colors.text,
   },
+
   logout: {
     width: "100%",
-    marginTop: 200,
     paddingTop: 16,
   },
 });
