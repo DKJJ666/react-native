@@ -1,7 +1,7 @@
 import { colors } from "../constants/color.js";
 import { Text, StyleSheet, Pressable } from "react-native";
 
-export default function Button({ title, onPress, variant = "primary" }) {
+export default function Button({ title, onPress, variant = "primary", fullWidth = false }) {
     const isLink = variant === "link";
 
     return (
@@ -11,7 +11,8 @@ export default function Button({ title, onPress, variant = "primary" }) {
             accessibilityLabel={title}
             style={({ pressed }) => [
                 isLink ? styles.link : styles.primary,
-                pressed && styles.pressed
+                pressed && styles.pressed,
+                fullWidth && styles.fullWidth
             ]}
         >
             <Text style={isLink ? styles.linkText : styles.buttonText}>
@@ -67,4 +68,8 @@ const styles = StyleSheet.create({
     pressed: {
         opacity: 0.7,
     },
+    fullWidth: {
+    width: "100%",
+    maxWidth: "100%",
+},
 });
